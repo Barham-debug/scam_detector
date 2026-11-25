@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "description": "Initial rule base built from UK Finance, Take Five and FCA ScamSmart guidance (before testing).",
+  "goals": [
+    "safe_account_scam",
+    "phishing_scam",
+    "investment_scam",
+    "romance_scam",
+    "purchase_scam",
+    "invoice_redirection_scam",
+    "family_impersonation_scam",
+    "advance_fee_scam",
+    "unclassified_scam"
+  ],
+  "rules": [
+    {"id": "R1",  "if": ["urgent_pressure"], "then": "pressure_tactics", "cf": 0.8},
+    {"id": "R2",  "if": ["secrecy"], "then": "pressure_tactics", "cf": 0.9},
+    {"id": "R3",  "if": ["claims_bank_or_police", "contact_unexpected"], "then": "impersonation", "cf": 0.8},
+    {"id": "R4",  "if": ["claims_known_person"], "then": "impersonation", "cf": 0.6},
+    {"id": "R5",  "if": ["payment_crypto_or_giftcards"], "then": "risky_payment_method", "cf": 0.9},
+    {"id": "R6",  "if": ["seller_bank_transfer_only"], "then": "risky_payment_method", "cf": 0.7},
+    {"id": "R7",  "if": ["contains_link", "spelling_or_sender_mismatch"], "then": "suspicious_message", "cf": 0.9},
+    {"id": "R8",  "if": ["contains_link", "urgent_pressure"], "then": "suspicious_message", "cf": 0.7},
+
+    {"id": "R9",  "if": ["impersonation", "asks_move_money_safe_account"], "then": "safe_account_scam", "cf": 0.95},
+    {"id": "R10", "if": ["claims_bank_or_police", "contact_phone", "asks_for_credentials"], "then": "safe_account_scam", "cf": 0.85},
+    {"id": "R11", "if": ["suspicious_message", "asks_for_credentials"], "then": "phishing_scam", "cf": 0.9},
+    {"id": "R12", "if": ["suspicious_message", "contact_text_or_email"], "then": "phishing_scam", "cf": 0.7},
+    {"id": "R13", "if": ["offers_high_returns", "contact_unexpected"], "then": "investment_scam", "cf": 0.8},
+    {"id": "R14", "if": ["offers_high_returns", "risky_payment_method"], "then": "investment_scam", "cf": 0.85},
+    {"id": "R15", "if": ["offers_high_returns", "unregistered_firm"], "then": "investment_scam", "cf": 0.9},
+    {"id": "R16", "if": ["online_relationship_never_met", "asked_money_emergency"], "then": "romance_scam", "cf": 0.85},
+    {"id": "R17", "if": ["online_relationship_never_met", "offers_high_returns"], "then": "romance_scam", "cf": 0.8},
+    {"id": "R18", "if": ["price_too_good", "risky_payment_method"], "then": "purchase_scam", "cf": 0.8},
+    {"id": "R19", "if": ["contact_social_media", "seller_bank_transfer_only"], "then": "purchase_scam", "cf": 0.6},
+    {"id": "R20", "if": ["claims_known_supplier", "bank_details_changed"], "then": "invoice_redirection_scam", "cf": 0.9},
+    {"id": "R21", "if": ["claims_known_person", "asked_money_emergency"], "then": "family_impersonation_scam", "cf": 0.85},
+    {"id": "R22", "if": ["asks_upfront_fee", "contact_unexpected"], "then": "advance_fee_scam", "cf": 0.85},
+    {"id": "R23", "if": ["pressure_tactics", "risky_payment_method"], "then": "unclassified_scam", "cf": 0.7},
+    {"id": "R24", "if": ["pressure_tactics", "impersonation"], "then": "unclassified_scam", "cf": 0.6}
+  ]
+}

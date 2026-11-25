@@ -1,0 +1,123 @@
+{
+  "_comment": "Frame-based knowledge: one frame per scam type. Slots: name, description, typical_channel, advice, source. Every frame inherits the slots of 'generic_scam' (default advice).",
+  "generic_scam": {
+    "name": "Scam",
+    "description": "A request for your money or information that shows known warning signs of fraud.",
+    "typical_channel": "Any",
+    "advice": [
+      "STOP: do not send money or share details until you have checked.",
+      "CHALLENGE: contact the organisation yourself using a number you trust (e.g. the back of your card). Call 159 to reach your bank's fraud team.",
+      "PROTECT: if you have paid or shared details, call your bank immediately and report it to Report Fraud (reportfraud.police.uk, 0300 123 2040) or Police Scotland on 101."
+    ],
+    "source": "Take Five to Stop Fraud (UK Finance); City of London Police Report Fraud service"
+  },
+  "safe_account_scam": {
+    "is_a": "generic_scam",
+    "name": "Bank / police impersonation ('safe account') scam",
+    "description": "A criminal pretends to be your bank, the police or another official body and persuades you to move money to a 'safe' account or reveal security details.",
+    "typical_channel": "Phone call, often with a spoofed number",
+    "advice": [
+      "Hang up. Your bank or the police will never ask you to move money to a safe account or give your PIN or one-time passcode.",
+      "Wait five minutes or use a different phone, then call your bank on a number you trust or dial 159."
+    ],
+    "source": "Take Five to Stop Fraud; UK Finance Annual Fraud Report 2026"
+  },
+  "phishing_scam": {
+    "is_a": "generic_scam",
+    "name": "Phishing / smishing scam",
+    "description": "A fake email or text, often pretending to be a bank, delivery firm or HMRC, with a link to a fake site that steals your details.",
+    "typical_channel": "Email, SMS, WhatsApp",
+    "advice": [
+      "Do not click the link. Log in through the official app or by typing the web address yourself.",
+      "Forward suspicious texts to 7726 and emails to report@phishing.gov.uk."
+    ],
+    "source": "National Cyber Security Centre (NCSC) Suspicious Email Reporting Service"
+  },
+  "investment_scam": {
+    "is_a": "generic_scam",
+    "name": "Investment scam",
+    "description": "An offer of high or guaranteed returns, often in crypto, forex or property, from a firm that is not authorised.",
+    "typical_channel": "Cold call, social media advert, messaging group",
+    "advice": [
+      "Check the FCA Register and FCA Warning List before investing.",
+      "Reject unexpected offers and get impartial, FCA-regulated advice."
+    ],
+    "source": "FCA ScamSmart guidance"
+  },
+  "romance_scam": {
+    "is_a": "generic_scam",
+    "name": "Romance scam",
+    "description": "Someone builds a relationship online, then asks for money for an emergency or to 'invest' together.",
+    "typical_channel": "Dating apps, social media",
+    "advice": [
+      "Never send money to someone you have not met in person.",
+      "Talk to friends or family; be wary of excuses for not video-calling."
+    ],
+    "source": "UK Finance Annual Fraud Report 2026; Take Five"
+  },
+  "purchase_scam": {
+    "is_a": "generic_scam",
+    "name": "Purchase scam",
+    "description": "You pay for goods or services that do not exist, often advertised cheaply on social media or marketplaces.",
+    "typical_channel": "Online marketplaces, social media",
+    "advice": [
+      "Pay by credit card or a protected checkout, never by bank transfer to a stranger.",
+      "If the price is too good to be true, it probably is."
+    ],
+    "source": "UK Finance Annual Fraud Report 2026"
+  },
+  "invoice_redirection_scam": {
+    "is_a": "generic_scam",
+    "name": "Invoice / mandate redirection scam",
+    "description": "A criminal intercepts or fakes a genuine supplier's email and tells you their bank details have changed.",
+    "typical_channel": "Email (often from a compromised account)",
+    "advice": [
+      "Confirm any change of bank details by phoning the supplier on a number you already have, not one in the email.",
+      "Send a small test payment and confirm receipt before paying the full amount."
+    ],
+    "source": "UK Finance; Take Five"
+  },
+  "family_impersonation_scam": {
+    "is_a": "generic_scam",
+    "name": "Family / friend impersonation ('Hi Mum') scam",
+    "description": "A message from a 'new number' claims to be a family member or friend in urgent need of money.",
+    "typical_channel": "WhatsApp, SMS",
+    "advice": [
+      "Call the person on the number you already have, or ask a question only they would know.",
+      "Do not pay into an account in someone else's name."
+    ],
+    "source": "Take Five; UK Finance"
+  },
+  "advance_fee_scam": {
+    "is_a": "generic_scam",
+    "name": "Advance fee scam",
+    "description": "You are asked to pay a fee up front to receive a prize, loan, refund, job or inheritance that never arrives.",
+    "typical_channel": "Email, phone, social media",
+    "advice": [
+      "Genuine prizes, refunds and loans never require an upfront fee.",
+      "Check that any lender is FCA-authorised."
+    ],
+    "source": "FCA; Take Five"
+  },
+  "unclassified_scam": {
+    "is_a": "generic_scam",
+    "name": "Likely scam (type unclear)",
+    "description": "Several general warning signs are present, but they do not match one specific scam pattern.",
+    "typical_channel": "Any",
+    "advice": [],
+    "source": "Take Five to Stop Fraud"
+  },
+  "unauthorised_card_fraud": {
+    "is_a": "generic_scam",
+    "name": "Unauthorised card / digital-wallet fraud",
+    "description": "Criminals use stolen card details (often taken from a fake or compromised website) to make payments without your consent, sometimes by adding your card to their own Apple Pay or Google Pay. Small, regular amounts are often disguised as a subscription so they go unnoticed.",
+    "typical_channel": "No contact from the criminal: payments simply appear on your statement",
+    "advice": [
+      "Call your bank now (number on the back of your card, or 159) and say the payments are UNAUTHORISED. Ask them to cancel the card and remove it from any digital wallets.",
+      "Under the Payment Services Regulations 2017 your bank must refund unauthorised payments, but you must report them without undue delay and within 13 months of each payment.",
+      "If the bank refuses or mishandles your claim, make a formal complaint; if still unresolved, go to the Financial Ombudsman Service.",
+      "Check every payment notification and statement, even small 'subscription' amounts."
+    ],
+    "source": "Payment Services Regulations 2017, regs 74 and 76; FCA guidance on unauthorised payments; knowledge-elicitation interview with a fraud victim"
+  }
+}
